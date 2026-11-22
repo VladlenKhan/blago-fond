@@ -1,0 +1,3 @@
+code,donorId,purpose,category,status,amount,recurring,tags
+DEMO-CSV-01,1,Материалы для кружка робототехники,EDUCATION,NEW,12500.00,false,школа|демо
+DEMO-CSV-02,2,Поддержка волонтерского приюта,ANIMALS,CONFIRMED,35000.50,true,приют|демо

@@ -1,5 +1,7 @@
 # Благотворительный фонд — информационная система
 
+**КР № 3.** Веб-кабинет, REST API и запуск через Docker описаны в [backend/README.md](backend/README.md).
+
 Учебный проект команды: **Java + JavaFX + PostgreSQL (JDBC)**, многослойная архитектура.
 
 Система учитывает **доноров** (жертвователей) и их **пожертвования**:
@@ -67,7 +69,8 @@ psql -U postgres -d charity_fund -f database/schema.sql
 
 ТЗ допускает запуск базы КР №1 в Docker — тогда JDBC-подключение выполняется
 к опубликованному порту контейнера. В корне проекта есть `docker-compose.yml`
-и `.env`.
+и шаблон `.env.example`. Создайте локальный `.env` с параметрами ниже
+или используйте уже настроенный файл.
 
 Запуск:
 
@@ -87,7 +90,7 @@ docker compose ps
 docker exec blago-fond-postgres psql -U postgres -d charity_fund -c "\dt"
 ```
 
-Параметры заданы в `.env`:
+Пример параметров `.env` для локальной базы КР № 1–2:
 
 ```properties
 POSTGRES_DB=charity_fund
@@ -100,10 +103,12 @@ POSTGRES_PORT=55432
 установленным на компьютере. Внутри Docker-сети база по-прежнему слушает 5432.
 
 Чтобы приложение работало с базой из контейнера, в `src/main/resources/db.properties`
-меняется только порт:
+укажите параметры из своего `.env`:
 
 ```properties
 db.url=jdbc:postgresql://localhost:55432/charity_fund
+db.user=postgres
+db.password=12345
 ```
 
 Остановка без потери данных:
@@ -385,7 +390,7 @@ SQL-запросов в контроллерах нет, бизнес-прави
 ## 10. Файлы для сдачи
 
 - исходный код — `src/`
-- `docker-compose.yml` и `.env` — развертывание PostgreSQL
+- `docker-compose.yml` и локальный `.env` — развертывание PostgreSQL
 - `pom.xml`
 - SQL-скрипты — `database/create_database.sql`, `database/schema.sql`
 - ER-диаграмма — `docs/ER-diagram.md`
