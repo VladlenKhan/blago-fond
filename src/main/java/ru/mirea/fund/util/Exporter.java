@@ -1,22 +1,20 @@
-package ru.mirea.fund.util; // Пакет вспомогательных классов: подключение к базе и экспорт данных.
+package ru.mirea.fund.util;
 
-import ru.mirea.fund.model.Donation; // Класс-сущность: список пожертвований уходит в файл.
-import ru.mirea.fund.model.Donor; // Класс-сущность: список доноров уходит в файл.
+import ru.mirea.fund.model.Donation;
+import ru.mirea.fund.model.Donor;
 
-import java.util.List; // Оба набора данных приходят в экспортёр списками.
+import java.io.File;
+import java.util.List;
 
-// Интерфейс экспорта данных фонда — второй интерфейс в проекте.
-//
-// Смысл: меню не должно знать, КУДА и КАК сохраняются данные. Оно работает
-// с переменной типа Exporter, а за ней может стоять и ExcelExporter, и CsvExporter.
-// Это полиморфизм: один вызов exporter.export(...) выполняет разный код
-// в зависимости от того, какой объект туда положили.
-//
-// Если завтра понадобится экспорт в PDF — достаточно написать PdfExporter,
-// реализующий этот интерфейс. Остальной код менять не придётся.
 public interface Exporter {
 
-    String export(List<Donor> donors, List<Donation> donations); // Записывает данные в файл и возвращает полный путь к нему, чтобы показать пользователю.
+    String export(List<Donor> donors, List<Donation> donations, File target);
 
-    String getFormatName(); // Название формата: меню печатает его в сообщении об успешном экспорте.
+    String getDefaultFileName();
+
+    String getFormatName();
+
+    default String export(List<Donor> donors, List<Donation> donations) {
+        return export(donors, donations, new File(getDefaultFileName()));
+    }
 }

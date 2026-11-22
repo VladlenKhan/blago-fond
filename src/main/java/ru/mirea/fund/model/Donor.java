@@ -1,26 +1,20 @@
-package ru.mirea.fund.model; // Пакет доменной модели: классы-сущности фонда.
+package ru.mirea.fund.model;
 
-import java.time.LocalDate; // Дата без времени: для даты регистрации часы не нужны.
+import java.time.LocalDate;
 
-// Донор (жертвователь) — одна строка таблицы donors.
-// Класс только хранит данные: он ничего не знает ни про SQL, ни про меню.
-// Все поля закрыты (private), снаружи доступ идёт через геттеры и сеттеры — это инкапсуляция.
 public class Donor {
 
-    private int id; // Первичный ключ; у новой записи 0, реальное значение выдаёт база.
-    private String fullName; // ФИО донора, показывается в списках и в поиске.
-    private String email; // Email; в таблице на него стоит UNIQUE — двух одинаковых быть не может.
-    private String phone; // Контактный телефон для связи с донором.
-    private String city; // Город; по нему работает фильтрация доноров.
-    private LocalDate registeredAt; // Дата регистрации в фонде, задним числом не меняется.
+    private int id;
+    private String fullName;
+    private String email;
+    private String phone;
+    private String city;
+    private LocalDate registeredAt;
 
-    // Конструктор для НОВОГО донора, которого ещё нет в базе.
-    // id = 0 означает «ещё не сохранён», дата регистрации — сегодняшняя.
     public Donor(String fullName, String email, String phone, String city) {
-        this(0, fullName, email, phone, city, LocalDate.now()); // this(...) вызывает полный конструктор, чтобы не дублировать присваивания.
+        this(0, fullName, email, phone, city, LocalDate.now());
     }
 
-    // Полный конструктор: им пользуется репозиторий, когда собирает объект из строки ResultSet.
     public Donor(int id, String fullName, String email, String phone, String city, LocalDate registeredAt) {
         this.id = id;
         this.fullName = fullName;
@@ -30,23 +24,23 @@ public class Donor {
         this.registeredAt = registeredAt;
     }
 
-    public int getId() { // Отдаёт идентификатор: по нему сервисы ищут и обновляют донора.
+    public int getId() {
         return id;
     }
 
-    public void setId(int id) { // Проставляет id, который вернула база после INSERT.
+    public void setId(int id) {
         this.id = id;
     }
 
-    public String getFullName() { // ФИО нужно меню для вывода и статистике для группировки.
+    public String getFullName() {
         return fullName;
     }
 
-    public void setFullName(String fullName) { // Меняет ФИО; корректность проверяет сервис, а не сам класс.
+    public void setFullName(String fullName) {
         this.fullName = fullName;
     }
 
-    public String getEmail() { // Email используется при проверке уникальности перед сохранением.
+    public String getEmail() {
         return email;
     }
 
@@ -62,7 +56,7 @@ public class Donor {
         this.phone = phone;
     }
 
-    public String getCity() { // Город читает фильтр доноров по городу.
+    public String getCity() {
         return city;
     }
 
@@ -78,8 +72,6 @@ public class Donor {
         this.registeredAt = registeredAt;
     }
 
-    // Переопределяем toString, чтобы донора можно было вывести через println(donor)
-    // и получить читаемую строку вместо адреса объекта вида Donor@1b6d3586.
     @Override
     public String toString() {
         return String.format("#%d %s | %s | %s | %s | с %s",

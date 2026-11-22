@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ru.mirea.fund.fx.controller.DonationDialogController"
+      styleClass="form-pane" prefWidth="480">
+
+    <Label fx:id="titleLabel" text="Новое пожертвование" styleClass="form-title"/>
+
+    <VBox styleClass="field-group">
+        <Label text="Донор" styleClass="field-label"/>
+        <ComboBox fx:id="donorCombo" promptText="Выберите донора" maxWidth="Infinity"/>
+    </VBox>
+
+    <VBox styleClass="field-group">
+        <Label text="Назначение (от 3 до 150 символов)" styleClass="field-label"/>
+        <TextField fx:id="purposeField" promptText="например: Лечение Маши Ивановой"/>
+    </VBox>
+
+    <VBox styleClass="field-group">
+        <Label text="Направление помощи" styleClass="field-label"/>
+        <ComboBox fx:id="categoryCombo" maxWidth="Infinity"/>
+    </VBox>
+
+    <VBox styleClass="field-group">
+        <Label text="Сумма, руб. (больше 0 и не более 1 000 000)" styleClass="field-label"/>
+        <TextField fx:id="amountField" promptText="например: 15000"/>
+    </VBox>
+
+    <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" visible="false" managed="false"/>
+
+    <HBox styleClass="button-row" spacing="10">
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Отмена" onAction="#onCancel" styleClass="btn-secondary" cancelButton="true"/>
+        <Button text="Сохранить" onAction="#onSave" styleClass="btn-primary" defaultButton="true"/>
+    </HBox>
+</VBox>

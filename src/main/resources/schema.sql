@@ -1,6 +1,3 @@
--- Схема базы данных "Благотворительный фонд"
--- Две связанные таблицы: donors (доноры) и donations (пожертвования).
-
 DROP TABLE IF EXISTS donations;
 DROP TABLE IF EXISTS donors;
 
@@ -23,7 +20,6 @@ CREATE TABLE donations (
     created_at TIMESTAMP      NOT NULL DEFAULT now()
 );
 
--- Тестовые данные: 6 доноров
 INSERT INTO donors (full_name, email, phone, city, registered_at) VALUES
     ('Иванов Иван Иванович',    'ivanov@mail.ru',   '+7-900-111-22-33', 'Москва',          '2024-01-15'),
     ('Петрова Анна Сергеевна',  'petrova@mail.ru',  '+7-900-222-33-44', 'Санкт-Петербург', '2024-02-20'),
@@ -32,7 +28,6 @@ INSERT INTO donors (full_name, email, phone, city, registered_at) VALUES
     ('Смирнов Алексей Петрович','smirnov@yandex.ru','+7-900-555-66-77', 'Новосибирск',     '2024-07-30'),
     ('Орлова Елена Викторовна', 'orlova@mail.ru',   '+7-900-666-77-88', 'Екатеринбург',    '2024-09-02');
 
--- Тестовые данные: 12 пожертвований с разными статусами и направлениями
 INSERT INTO donations (donor_id, purpose, category, status, amount, created_at) VALUES
     (1, 'Лечение Маши Ивановой',       'MEDICINE',  'COMPLETED', 50000.00, '2025-01-10 10:30:00'),
     (1, 'Учебники для интерната №5',   'EDUCATION', 'CONFIRMED', 15000.00, '2025-02-14 12:00:00'),
