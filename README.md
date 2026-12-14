@@ -2,6 +2,8 @@
 
 **КР № 3.** Веб-кабинет, REST API и запуск через Docker описаны в [backend/README.md](backend/README.md).
 
+**КР № 4.** Android-клиент на Java и инструкция по сборке находятся в [android-client](android-client/README.md).
+
 Учебный проект команды: **Java + JavaFX + PostgreSQL (JDBC)**, многослойная архитектура.
 
 Система учитывает **доноров** (жертвователей) и их **пожертвования**:

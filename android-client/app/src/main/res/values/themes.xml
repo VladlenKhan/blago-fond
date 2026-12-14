@@ -1,0 +1,15 @@
+<resources>
+    <style name="Theme.BlagoFond" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/forest</item>
+        <item name="colorPrimaryVariant">@color/forest_dark</item>
+        <item name="colorOnPrimary">@color/paper</item>
+        <item name="colorSecondary">@color/forest</item>
+        <item name="colorOnSecondary">@color/paper</item>
+        <item name="colorSurface">@color/paper</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">@color/surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

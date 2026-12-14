@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Благофонд</string>
+    <string name="more">Меню</string>
+    <string name="previous_page">Назад</string>
+    <string name="next_page">Далее</string>
+    <string name="email">Электронная почта</string>
+    <string name="password">Пароль</string>
+    <string name="sign_in">Войти</string>
+    <string name="sign_in_title">Вход в кабинет</string>
+    <string name="fund_title">Благотворительный фонд</string>
+</resources>

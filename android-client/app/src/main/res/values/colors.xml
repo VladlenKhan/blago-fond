@@ -1,0 +1,10 @@
+<resources>
+    <color name="forest">#214D40</color>
+    <color name="forest_dark">#173D31</color>
+    <color name="surface">#F5F5EE</color>
+    <color name="paper">#FFFEF8</color>
+    <color name="ink">#1D3027</color>
+    <color name="muted">#4D6458</color>
+    <color name="line">#D9E4D8</color>
+    <color name="soft">#E3EFD9</color>
+</resources>
